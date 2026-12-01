@@ -1,0 +1,175 @@
+.stApp {
+    --ink: #22231f;
+    --muted: #5c594e;
+    --paper: #fffefa;
+    --canvas: #f8f7f2;
+    --line: #dfdbce;
+    --lemon: #fff3a3;
+    background: var(--canvas);
+    color: var(--ink);
+}
+
+[data-testid='stHeader'] {
+    background: var(--canvas);
+}
+
+.block-container {
+    max-width: 1230px;
+    padding-top: clamp(3.4rem, 5vw, 4.25rem);
+    padding-bottom: 3rem;
+}
+
+.sales-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-height: 14rem;
+    padding: clamp(1.45rem, 3.2vw, 2.75rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--paper);
+}
+
+.sales-hero-copy {
+    position: relative;
+    z-index: 1;
+    width: 64%;
+}
+
+.sales-hero h1 {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    font-size: clamp(2rem, 4.3vw, 3.6rem);
+    font-weight: 850;
+    line-height: 1.14;
+    letter-spacing: -0.055em;
+    word-break: keep-all;
+}
+
+.sales-hero p {
+    max-width: 34rem;
+    margin: 0.85rem 0 0;
+    color: var(--muted);
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+.sales-hero-shape {
+    position: absolute;
+    inset: 0 0 0 64%;
+    overflow: hidden;
+    border-left: 1px solid #e7dda3;
+    background: var(--lemon);
+}
+
+.sales-hero-shape::before,
+.sales-hero-shape::after {
+    content: '';
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.sales-hero-shape::before {
+    width: clamp(9.5rem, 19vw, 14.25rem);
+    right: 23%;
+    bottom: -31%;
+    border: clamp(1.4rem, 3vw, 2.4rem) solid var(--ink);
+}
+
+.sales-hero-shape::after {
+    width: clamp(2.3rem, 4.1vw, 3.15rem);
+    top: 15%;
+    right: 15%;
+    background: var(--ink);
+}
+
+.block-container :is(h2, h3, label p, [data-testid='stMarkdownContainer'] p) {
+    color: var(--ink);
+}
+
+.block-container :is(h2, h3) {
+    font-weight: 780;
+    letter-spacing: -0.04em;
+    word-break: keep-all;
+}
+
+.block-container [data-testid='stCaptionContainer'] p {
+    color: var(--muted);
+    line-height: 1.55;
+    word-break: keep-all;
+}
+
+.block-container a {
+    color: #544612;
+    text-underline-offset: 0.17em;
+}
+
+.block-container
+    :is(
+        .st-key-sales_filters,
+        .st-key-sales_share_card,
+        .st-key-sales_channel_card,
+        .st-key-sales_trend_card,
+        .st-key-sales_conclusion
+    ) {
+    padding: clamp(0.9rem, 2vw, 1.45rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--paper);
+}
+
+.block-container .st-key-sales_filters {
+    background: #f2efe4;
+}
+
+.st-key-sales_share_card [data-testid='stMarkdownContainer'] strong {
+    padding-inline: 0.24em;
+    background: var(--lemon);
+}
+
+.block-container [data-testid='stSlider'] {
+    filter: grayscale(1);
+}
+
+.block-container .st-key-sales_conclusion {
+    border-left: 4px solid #d0aa38;
+    background: #fffbed;
+}
+
+.block-container [data-testid='stExpander'] details {
+    border-color: var(--line);
+    background: var(--paper);
+}
+
+@media (max-width: 760px) {
+    .block-container {
+        padding: 3.4rem 1rem 2rem;
+    }
+    .sales-hero {
+        padding-bottom: 3rem;
+    }
+    .sales-hero-copy {
+        width: 100%;
+    }
+    .sales-hero-shape {
+        inset: auto 0 0;
+        height: 1.2rem;
+        border: 0;
+    }
+    .sales-hero-shape::before,
+    .sales-hero-shape::after {
+        display: none;
+    }
+    .block-container [data-testid='stHorizontalBlock']:has(.st-key-sales_share_card) {
+        flex-direction: column;
+    }
+    .block-container [data-testid='stHorizontalBlock']:has(.st-key-sales_share_card) > [data-testid='stColumn'] {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+}
