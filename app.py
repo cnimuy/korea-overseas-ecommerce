@@ -288,6 +288,12 @@ totals = period_sales.loc["전체 지역", [TOTAL, NON_DUTY_FREE]].astype(float)
 amounts.loc["그 외 지역"] = totals - amounts.sum(min_count=len(REGIONS))
 shares = amounts.div(totals.where(totals > 0)).mul(100)
 
+# 주요 시장은 면세점 제외 비중이 큰 순서로, 묶음 지역은 마지막에 표시한다.
+ranked_regions = shares.loc[REGIONS, NON_DUTY_FREE].sort_values(
+    ascending=False, kind="stable"
+)
+share_regions = ranked_regions.index.tolist() + ["그 외 지역"]
+
 comparison = (
     shares.rename(columns={TOTAL: INCLUDED, NON_DUTY_FREE: EXCLUDED})
     .rename_axis("지역")
@@ -306,13 +312,11 @@ share_fig = px.bar(
     barmode="group",
     labels={"비중": "판매 비중(%)"},
     color_discrete_map=BASIS_COLORS,
-    category_orders={
-        "지역": REGIONS + ["그 외 지역"],
-        "판매 기준": [INCLUDED, EXCLUDED],
-    },
+    category_orders={"판매 기준": [INCLUDED, EXCLUDED]},
 )
 share_fig.update_traces(
     textposition="outside",
+    textfont=dict(size=14, weight=600),
     cliponaxis=False,
     hovertemplate="%{y} · %{x:.1f}%<extra>%{fullData.name}</extra>",
 )
@@ -321,7 +325,13 @@ share_fig.update_xaxes(
     ticksuffix="%",
     range=[0, min(115, comparison["비중"].max() * 1.25)],
 )
-share_fig.update_yaxes(title=None, autorange="reversed")
+share_fig.update_yaxes(
+    title=None,
+    categoryorder="array",
+    categoryarray=share_regions[::-1],
+    autorange=True,
+    tickfont=dict(weight=600),
+)
 
 # 차트 2. 각 지역의 누적 판매액에서 온라인 면세점이 차지하는 비중.
 dependence = (
@@ -361,15 +371,16 @@ left, right = st.columns(2)
 
 with left:
     with st.container(border=True):
-        st.subheader("판매 비중은 어떻게 바뀌었을까?")
-        st.caption(
-            f"기간 누적 1위 · 포함 **{period_leaders[INCLUDED]}** "
+        st.subheader("지역별 판매 비중")
+        st.markdown(
+            f"누적 판매액 1위 · 면세점 포함 **{period_leaders[INCLUDED]}** "
             f"→ 제외 **{period_leaders[EXCLUDED]}**"
         )
         show_chart(
             share_fig,
             "sales_shares",
-            "지역별 판매 비중을 온라인 면세점 포함·제외 기준으로 비교합니다.",
+            "주요 3개 시장을 면세점 제외 판매 비중이 큰 순으로 표시하며, "
+            "그 외 지역은 맨 아래에 표시합니다.",
         )
 
 with right:
