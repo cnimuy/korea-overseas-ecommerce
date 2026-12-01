@@ -15,8 +15,8 @@ DUTY_FREE = "duty_free_sales_million_krw"
 NON_DUTY_FREE = "non_duty_free_sales_million_krw"
 
 SALES_COLUMNS = {INCLUDED: TOTAL, EXCLUDED: NON_DUTY_FREE}
-BASIS_COLORS = {INCLUDED: "#73829F", EXCLUDED: "#5546AD"}
-REGION_COLORS = {"중국": "#BE5143", "미국": "#2C60BA", "일본": "#8049A8"}
+BASIS_COLORS = {INCLUDED: "#AAA8A1", EXCLUDED: "#232323"}
+REGION_COLORS = {"중국": "#232323", "미국": "#526A7B", "일본": "#897467"}
 
 SHARE_NOTE = (
     "판매 비중의 분모는 선택 기간·상품군·판매 기준의 전체 지역 누적 판매액입니다. "
@@ -28,54 +28,153 @@ st.set_page_config(page_title="한국의 온라인 해외 판매", layout="wide"
 
 st.html("""
 <style>
+.stApp {
+    background: #f6f5ef;
+    color: #171713;
+}
+[data-testid="stHeader"] {
+    background: #f6f5ef;
+}
 .block-container {
-    max-width: 1260px;
-    padding-top: 3.6rem;
+    max-width: 1230px;
+    padding-top: clamp(3.3rem, 5vw, 4.25rem);
     padding-bottom: 3rem;
 }
 .sales-hero {
-    padding: clamp(1.15rem, 3vw, 2rem) clamp(1.15rem, 3vw, 2.15rem);
-    border: 1px solid rgba(85, 70, 173, 0.24);
-    border-left: 4px solid #5546ad;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 13.75rem;
+    padding: clamp(1.45rem, 3vw, 2.5rem);
+    border: 1px solid #171713;
     border-radius: 1rem;
-    background: linear-gradient(
-        115deg, rgba(85, 70, 173, 0.10), rgba(40, 60, 103, 0.045)
-    );
-    color: inherit;
+    background: #171717;
+    color: #faf9f5;
+}
+.sales-hero-copy {
+    width: 72%;
+    position: relative;
+    z-index: 1;
 }
 .sales-hero h1 {
     margin: 0;
     padding: 0;
-    color: inherit;
-    font-size: clamp(1.55rem, 3.35vw, 2.55rem);
-    font-weight: 740;
-    letter-spacing: -0.045em;
-    line-height: 1.24;
+    color: #faf9f5;
+    font-size: clamp(2rem, 4.4vw, 3.7rem);
+    font-weight: 850;
+    line-height: 1.12;
+    letter-spacing: -0.065em;
     word-break: keep-all;
-    overflow-wrap: anywhere;
 }
 .sales-hero p {
-    margin: 0.55rem 0 0;
-    color: inherit;
-    opacity: 0.84;
-    font-size: 1rem;
+    max-width: 36rem;
+    margin: 0.9rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    word-break: keep-all;
+    color: #deddd7;
+}
+.sales-hero-shape {
+    position: absolute;
+    width: clamp(10rem, 24vw, 19rem);
+    aspect-ratio: 1;
+    right: clamp(3.25rem, 7vw, 5.5rem);
+    bottom: -33%;
+    border: clamp(1.35rem, 3.6vw, 3rem) solid #494947;
+    border-radius: 50%;
+    transform: rotate(-12deg);
+}
+.sales-hero-shape::after {
+    content: "";
+    position: absolute;
+    width: 15%;
+    aspect-ratio: 1;
+    right: -41%;
+    top: -8%;
+    border-radius: 50%;
+    background: #f7eda3;
+}
+
+.block-container :is(h2, h3, label p, [data-testid="stMarkdownContainer"] p) {
+    color: #171713;
+}
+.block-container :is(h2, h3) {
+    font-weight: 780;
+    letter-spacing: -0.045em;
+    word-break: keep-all;
+}
+.block-container [data-testid="stCaptionContainer"] p {
+    color: #555247;
+    font-size: 0.84rem;
     line-height: 1.55;
-    text-wrap: pretty;
+    word-break: keep-all;
 }
-.st-key-sales_filters {
-    border-radius: 0.9rem;
-    background: color-mix(in srgb, currentColor 2%, transparent);
+.block-container a {
+    color: #47443c;
+    text-underline-offset: 0.17em;
 }
-@media (max-width: 640px) {
-    .block-container {
-        padding: 3.25rem 1rem 2rem;
+.st-key-sales_filters,
+.st-key-sales_share_card,
+.st-key-sales_channel_card,
+.st-key-sales_trend_card,
+.st-key-sales_conclusion {
+    border: 1px solid #d5d0c0;
+    border-radius: 1rem;
+    padding: clamp(0.9rem, 2vw, 1.45rem);
+}
+.st-key-sales_filters { background: #efede3; }
+.st-key-sales_share_card,
+.st-key-sales_channel_card,
+.st-key-sales_trend_card { background: #fffef9; }
+
+.st-key-sales_share_card [data-testid="stMarkdownContainer"] strong {
+    padding-inline: 0.22em;
+    background: #f7eda3;
+}
+.block-container [data-baseweb="select"] > div {
+    background: #fffef9;
+    color: #171713;
+    border-color: #b8b2a1;
+}
+.block-container [data-testid="stTickBar"] > div {
+    color: #555247;
+}
+.block-container [data-testid="stSlider"] {
+    filter: grayscale(1);
+}
+.st-key-sales_conclusion {
+    background: #efede3;
+    border-left: 4px solid #b6a654;
+}
+.block-container [data-testid="stExpander"] details {
+    background: #fffef9;
+    border-color: #d5d0c0;
+}
+@media (max-width: 760px) {
+    .block-container { padding: 3.35rem 1rem 2rem; }
+    .sales-hero { min-height: 12.5rem; }
+    .sales-hero-copy { width: 100%; }
+    .sales-hero-shape { right: -4.2rem; bottom: -4.8rem; opacity: 0.4; }
+    .block-container [data-testid="stHorizontalBlock"]:has(.st-key-sales_share_card) {
+        flex-direction: column;
+    }
+    .block-container [data-testid="stHorizontalBlock"]:has(.st-key-sales_share_card)
+        > [data-testid="stColumn"] {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 auto;
     }
 }
 </style>
 
 <header class="sales-hero">
-  <h1>한국의 온라인 해외 판매, 중국이 정말 1위일까?</h1>
-  <p>온라인 면세점 판매를 제외하면 주요 시장의 비중과 순위가 어떻게 바뀌는지 비교합니다.</p>
+  <div class="sales-hero-copy">
+    <h1>한국의 온라인 해외 판매,<br>중국이 정말 1위일까?</h1>
+    <p>온라인 면세점 판매를 포함할 때와 제외할 때, 상품군별 주요 시장의 비중과 순위를 비교합니다.</p>
+  </div>
+  <div class="sales-hero-shape" aria-hidden="true"></div>
 </header>
 """)
 
@@ -148,12 +247,13 @@ def product_menu(data, first_quarter, last_quarter):
 def show_chart(figure, key, alt, height=310):
     """비교 막대와 추이 차트에 각각 필요한 축 안내선을 표시한다."""
     horizontal_bars = key in {"sales_shares", "sales_duty_free_share"}
-    grid_color = "rgba(116, 134, 155, 0.23)"
+    grid_color = "#E7E3D6"
 
     figure.update_layout(
+        template="plotly_white",
         height=height,
-        margin=dict(l=8, r=34, t=34, b=40),
-        font=dict(size=13),
+        margin=dict(l=8, r=39, t=34, b=36),
+        font=dict(size=13, color="#292922"),
         legend=dict(
             title_text="",
             orientation="h",
@@ -161,10 +261,15 @@ def show_chart(figure, key, alt, height=310):
             y=1.02,
             xanchor="left",
             yanchor="bottom",
-            font=dict(size=12),
+            font=dict(size=13),
             itemsizing="constant",
         ),
-        hoverlabel=dict(namelength=-1),
+        hoverlabel=dict(
+            namelength=-1,
+            bgcolor="#FFFDF7",
+            bordercolor="#C5BEAA",
+            font=dict(color="#171713"),
+        ),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
@@ -173,7 +278,7 @@ def show_chart(figure, key, alt, height=310):
         zeroline=False,
         showgrid=horizontal_bars,
         gridcolor=grid_color,
-        tickfont=dict(size=12),
+        tickfont=dict(size=12, color="#555247"),
         ticks="",
     )
     figure.update_yaxes(
@@ -181,16 +286,17 @@ def show_chart(figure, key, alt, height=310):
         zeroline=False,
         showgrid=not horizontal_bars,
         gridcolor=grid_color,
-        tickfont=dict(size=12),
+        tickfont=dict(size=13, color="#292922"),
         ticks="",
     )
 
     if horizontal_bars:
-        figure.update_layout(bargap=0.31, bargroupgap=0.12)
+        figure.update_layout(bargap=0.37, bargroupgap=0.16)
 
     st.plotly_chart(
         figure,
         width="stretch",
+        theme=None,
         key=key,
         alt=alt,
         config={"displayModeBar": False},
@@ -316,14 +422,15 @@ share_fig = px.bar(
 )
 share_fig.update_traces(
     textposition="outside",
-    textfont=dict(size=14, weight=600),
+    textfont=dict(size=14, color="#292922", weight=650),
+    marker_line=dict(color="#595953", width=0.7),
     cliponaxis=False,
     hovertemplate="%{y} · %{x:.1f}%<extra>%{fullData.name}</extra>",
 )
 share_fig.update_xaxes(
     title=None,
     ticksuffix="%",
-    range=[0, min(115, comparison["비중"].max() * 1.25)],
+    range=[0, max(5, min(comparison["비중"].max() * 1.25, 115))],
 )
 share_fig.update_yaxes(
     title=None,
@@ -332,6 +439,7 @@ share_fig.update_yaxes(
     autorange=True,
     tickfont=dict(weight=600),
 )
+share_fig.update_layout(legend_traceorder="reversed")
 
 # 차트 2. 각 지역의 누적 판매액에서 온라인 면세점이 차지하는 비중.
 dependence = (
@@ -357,6 +465,7 @@ dependence_fig = px.bar(
 )
 dependence_fig.update_traces(
     textposition="outside",
+    textfont=dict(size=14, color="#292922", weight=650),
     cliponaxis=False,
     hovertemplate=(
         "%{y} · %{x:.1f}%<br>온라인 면세점 판매액 %{customdata[0]:,.2f}억 원"
@@ -365,12 +474,18 @@ dependence_fig.update_traces(
 )
 dependence_fig.update_layout(showlegend=False)
 dependence_fig.update_xaxes(title=None, ticksuffix="%", range=[0, 110])
-dependence_fig.update_yaxes(title=None, autorange="reversed")
+dependence_fig.update_yaxes(
+    title=None,
+    categoryorder="array",
+    categoryarray=ranked_regions.index.tolist()[::-1],
+    autorange=True,
+    tickfont=dict(weight=600),
+)
 
-left, right = st.columns(2)
+left, right = st.columns([1.15, 1], gap="medium")
 
 with left:
-    with st.container(border=True):
+    with st.container(border=True, key="sales_share_card"):
         st.subheader("지역별 판매 비중")
         st.markdown(
             f"누적 판매액 1위 · 면세점 포함 **{period_leaders[INCLUDED]}** "
@@ -384,8 +499,8 @@ with left:
         )
 
 with right:
-    with st.container(border=True):
-        st.subheader("면세점 판매 비중은 얼마나 다를까?")
+    with st.container(border=True, key="sales_channel_card"):
+        st.subheader("온라인 면세점 비중")
         st.caption("선택 기간의 각 지역 누적 판매액 대비 온라인 면세점 비중")
         show_chart(
             dependence_fig,
@@ -394,8 +509,8 @@ with right:
         )
 
 # 차트 3. 기간 전체에서 1위가 달라진 횟수와 분기별 순위를 본다.
-with st.container(border=True):
-    st.subheader("순위 변화는 얼마나 반복됐을까?")
+with st.container(border=True, key="sales_trend_card"):
+    st.subheader("분기별 시장 순위")
     if len(comparable):
         st.caption(
             f"면세점 포함·제외에 따라 1위가 바뀐 분기 **{changed}/{len(comparable)}**"
@@ -427,6 +542,8 @@ with st.container(border=True):
     trend_fig.update_yaxes(title="순위", autorange="reversed", dtick=1, ticksuffix="위")
     trend_fig.update_traces(
         connectgaps=False,
+        line=dict(width=2.5),
+        marker=dict(size=8),
         hovertemplate="%{x} · %{y:.0f}위<extra>%{fullData.name}</extra>",
     )
     show_chart(
@@ -436,7 +553,7 @@ with st.container(border=True):
         height=335,
     )
 
-with st.container(border=True):
+with st.container(border=True, key="sales_conclusion"):
     st.subheader("결론과 해석 한계")
     china_shares = shares.loc["중국"]
     included_leader = period_leaders[INCLUDED]
@@ -445,8 +562,8 @@ with st.container(border=True):
     share_summary = ""
     if china_shares.notna().all():
         share_summary = (
-            f"중국의 판매 비중은 온라인 면세점 포함 시 **{percent_label(china_shares[TOTAL])}**, "
-            f"제외 시 **{percent_label(china_shares[NON_DUTY_FREE])}**입니다. "
+            f"중국의 판매 비중 · 면세점 포함 **{percent_label(china_shares[TOTAL])}** "
+            f"→ 제외 **{percent_label(china_shares[NON_DUTY_FREE])}**. "
         )
 
     if "미집계" in (included_leader, excluded_leader):
