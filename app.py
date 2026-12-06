@@ -156,13 +156,17 @@ def show_chart(figure, key, alt, height=310):
     if horizontal_bars:
         figure.update_layout(bargap=0.37, bargroupgap=0.16)
 
+    config = {"displayModeBar": False}
+    if key == "ems_break_even":
+        config.update(scrollZoom=False, doubleClick=False)
+
     st.plotly_chart(
         figure,
         width="stretch",
         theme=None,
         key=key,
         alt=alt,
-        config={"displayModeBar": False},
+        config=config,
     )
 
 
