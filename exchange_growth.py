@@ -60,6 +60,14 @@ def growth_note(table):
     return f"증감률이 가장 높은 시장은 원화 기준 **{krw_regions}**, 현지 통화 환산 기준 **{local_regions}**입니다."
 
 
+def growth_insight(table):
+    gains = table.round(1)
+    leader = gains.index[gains.eq(gains.max()).all(axis=1) & gains.gt(0).all(axis=1)]
+    if len(gains) > 1 and len(leader) == 1:
+        return f"두 기준 모두에서 증가율이 가장 높은 **{leader[0]}**은 성장세를 기준으로 우선 조사할 만한 시장입니다."
+    return "판매 성장세를 기준으로 진출 후보를 좁힐 때는 두 기준에서 모두 판매액이 늘었는지 함께 확인할 수 있습니다."
+
+
 def growth_chart(table):
     ranked = table.sort_values(KRW, ascending=False)
     long = ranked.rename_axis("지역").reset_index().melt(
@@ -116,6 +124,7 @@ def render_exchange_growth(sales, product, end_quarter, quarter_label, show_char
             growth_chart(comparable), "sales_exchange_growth",
             "중국·미국·일본의 온라인 면세점 제외 판매액 증감률을 원화 기준과 현지 통화 환산 기준으로 비교합니다.",
         )
+        st.markdown(growth_insight(comparable))
         unavailable = growth.index.difference(comparable.index)
         if len(unavailable):
             st.caption(f"자료 또는 비교 기준 금액 부족 · {' · '.join(unavailable)}")
