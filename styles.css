@@ -79,7 +79,8 @@
     .st-key-sales_share_card,
     .st-key-sales_channel_card,
     .st-key-sales_trend_card,
-    .st-key-sales_conclusion
+    .st-key-sales_conclusion,
+    .st-key-sales_exchange_card
 ) {
     padding: clamp(0.9rem, 2vw, 1.45rem);
     border: 1px solid var(--line);

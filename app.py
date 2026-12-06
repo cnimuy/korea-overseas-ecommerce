@@ -4,6 +4,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from exchange_growth import KRW, render_exchange_growth
+
 
 # 11·12주차: 앱 파일이 있는 폴더를 기준으로 데이터를 읽는다.
 HERE = Path(__file__).parent
@@ -107,7 +109,7 @@ def product_menu(data, first_quarter, last_quarter):
 
 def show_chart(figure, key, alt, height=310):
     """비교 막대와 추이 차트에 각각 필요한 축 안내선을 표시한다."""
-    horizontal_bars = key in {"sales_shares", "sales_duty_free_share"}
+    horizontal_bars = key in {"sales_shares", "sales_duty_free_share", "sales_exchange_growth"}
     grid_color = "#E7E3D6"
 
     figure.update_layout(
@@ -154,13 +156,17 @@ def show_chart(figure, key, alt, height=310):
     if horizontal_bars:
         figure.update_layout(bargap=0.37, bargroupgap=0.16)
 
+    config = {"displayModeBar": False}
+    if key == "sales_exchange_growth":
+        config.update(scrollZoom=False, doubleClick=False)
+
     st.plotly_chart(
         figure,
         width="stretch",
         theme=None,
         key=key,
         alt=alt,
-        config={"displayModeBar": False},
+        config=config,
     )
 
 
@@ -447,6 +453,12 @@ with st.container(border=True, key="sales_conclusion"):
         "**해석 한계** · 지역·상품군별 판매액을 집계한 자료이므로 "
         "개별 브랜드의 예상 매출이나 수익성을 판단하기 어렵습니다."
     )
+
+exchange_sales = data.loc[
+    data["product"].eq(product) & data["region"].isin(REGIONS),
+    ["quarter", "region", NON_DUTY_FREE, "is_provisional"],
+].rename(columns={NON_DUTY_FREE: KRW})
+render_exchange_growth(exchange_sales, product, end_quarter, quarter_label, show_chart)
 
 with st.expander("데이터와 계산 기준"):
     st.caption(SHARE_NOTE)
