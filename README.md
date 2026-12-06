@@ -18,4 +18,4 @@ python -m streamlit run app.py
 
 ## 배포 URL
 
-[Streamlit 대시보드](https://kosis-overseas-sales.streamlit.app/)
+[Streamlit 대시보드](https://korea-overseas-ecommerce.streamlit.app/)
