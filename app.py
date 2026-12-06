@@ -4,6 +4,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from ems_calculator import render_ems_calculator
+
 
 # 11·12주차: 앱 파일이 있는 폴더를 기준으로 데이터를 읽는다.
 HERE = Path(__file__).parent
@@ -447,6 +449,10 @@ with st.container(border=True, key="sales_conclusion"):
         "**해석 한계** · 지역·상품군별 판매액을 집계한 자료이므로 "
         "개별 브랜드의 예상 매출이나 수익성을 판단하기 어렵습니다."
     )
+
+render_ems_calculator(
+    product, period_title, major_market_sales[NON_DUTY_FREE], REGION_COLORS, show_chart
+)
 
 with st.expander("데이터와 계산 기준"):
     st.caption(SHARE_NOTE)

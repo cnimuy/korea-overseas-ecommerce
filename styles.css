@@ -79,7 +79,8 @@
     .st-key-sales_share_card,
     .st-key-sales_channel_card,
     .st-key-sales_trend_card,
-    .st-key-sales_conclusion
+    .st-key-sales_conclusion,
+    .st-key-ems_calculator
 ) {
     padding: clamp(0.9rem, 2vw, 1.45rem);
     border: 1px solid var(--line);
@@ -103,6 +104,10 @@
 .block-container .st-key-sales_conclusion {
     border-left: 4px solid #d0aa38;
     background: #fffbed;
+}
+
+.block-container .st-key-ems_calculator {
+    border-top: 4px solid #d0aa38;
 }
 
 .block-container [data-testid="stExpander"] details {
