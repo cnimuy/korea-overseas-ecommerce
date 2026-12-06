@@ -1,5 +1,12 @@
-# kosis-overseas-sales
+# 한국의 온라인 해외 판매, 중국이 정말 1위일까?
 
-## EMS 요금 데이터
+[KOSIS 지역별·상품군별 온라인쇼핑 해외직접판매액](https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KE10081)으로 면세점 포함·제외 판매 비중과 시장 순위를 비교합니다. 두 번째 차트는 판매액을 온라인 면세점 화장품, 그 외 온라인 면세점 상품, 면세점 제외 판매로 나눕니다.
 
-`data/ems_non_document_rates.csv`는 [우체국 EMS 비서류 요금표](https://ems.epost.go.kr/front.EmsDeliveryDelivery02.postal?paper=N)에서 2026년 12월 6일 확인한 중국·미국·일본의 배송비입니다. `weight_g`는 해당 요금 구간의 상한(그램)이며, 국가별 열은 추가운송수수료가 포함된 원화 요금입니다. 대시보드는 이 스냅샷을 읽고 통관비는 사용자 입력으로 반영합니다.
+## 실행
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+`data/kosis_overseas_sales_clean.csv`는 저장소에 포함되어 있습니다. 원본에서 정리 파일을 다시 만들려면 `python preprocess.py`를 실행합니다.
